@@ -11,7 +11,7 @@ namespace d3yii2\d3codes\models\base;
  * @property integer $id
  * @property integer $record_id
  *
- * @property \d3yii2\d3codes\models\D3codesCodeRecord $record
+ * @property \d3yii2\d3codes\models\D3CodesCodeRecord $record
  * @property string $aliasModel
  */
 abstract class D3CodesCodeQueue extends \yii\db\ActiveRecord
@@ -35,7 +35,7 @@ abstract class D3CodesCodeQueue extends \yii\db\ActiveRecord
         return [
             'integer Unsigned' => [['id','record_id'],'integer' ,'min' => 0 ,'max' => 4294967295],
             [['record_id'], 'required'],
-            [['record_id'], 'exist', 'skipOnError' => true, 'targetClass' => \d3yii2\d3codes\models\D3codesCodeRecord::className(), 'targetAttribute' => ['record_id' => 'id']]
+            [['record_id'], 'exist', 'skipOnError' => true, 'targetClass' => \d3yii2\d3codes\models\D3CodesCodeRecord::className(), 'targetAttribute' => ['record_id' => 'id']]
         ];
     }
 
@@ -55,7 +55,7 @@ abstract class D3CodesCodeQueue extends \yii\db\ActiveRecord
      */
     public function getRecord()
     {
-        return $this->hasOne(\d3yii2\d3codes\models\D3codesCodeRecord::className(), ['id' => 'record_id'])->inverseOf('d3codesCodeQueues');
+        return $this->hasOne(\d3yii2\d3codes\models\D3CodesCodeRecord::className(), ['id' => 'record_id'])->inverseOf('d3codesCodeQueues');
     }
 
 }

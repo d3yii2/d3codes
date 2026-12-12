@@ -1,0 +1,4 @@
+# Development-only files stay out of the Composer dist archive
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/phpstan.dist.neon  export-ignore

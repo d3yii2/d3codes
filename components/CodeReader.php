@@ -50,7 +50,7 @@ class CodeReader  extends Component {
 
     /**
      * @param string $code
-     * @return array|D3CodesCodeRecord|ActiveRecord|null
+     * @return D3CodesCodeRecord|null
      * @throws UserException
      */
     public function findCodeRecord(string $code)

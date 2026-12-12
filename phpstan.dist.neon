@@ -1,0 +1,51 @@
+includes:
+    - vendor/mspirkov/yii2-phpstan/extension.neon
+
+parameters:
+    level: 5
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - Module.php
+        - actions
+        - assetbundles
+        - components
+        - dictionaries
+        - migrations
+        - models
+        - views
+    bootstrapFiles:
+        - vendor/yiisoft/yii2/Yii.php
+    ignoreErrors:
+        # TODO: remove after upgrading yiisoft/yii2 to 2.0.56, where Model::rules() allows string keys
+        -
+            message: '#^Method d3yii2\\d3codes\\models\\base\\\w+\:\:rules\(\) should return array\<int, array\<mixed\>\|yii\\validators\\Validator\> but returns .+\.$#'
+            identifier: return.type
+            path: models/base/*
+        # TODO: th-modal.css and th-modal.js seem to be copied from another bundle by mistake,
+        # NormalizeAsset should probably publish normalize.min.css from the "assets" directory
+        -
+            message: '#^Asset file "th\-modal\.(css|js)" does not exist at ".+"\. Check the file path or create the file\.$#'
+            identifier: mspirkovYii2.assetFileExistenceValidation
+            path: assetbundles/NormalizeAsset.php
+    mspirkovYii2:
+        enableAllRules: false
+        enableValidationRules: true
+        aliases:
+            '@vendor/d3yii2/d3codes': .
+            '@webroot': assets
+        yiiAppTypes:
+            -
+                paths:
+                    - .
+                nullable: false
+            -
+                paths:
+                    - actions
+                    - views
+                type: yii\web\Application
+                nullable: false
+            -
+                paths:
+                    - migrations
+                type: yii\console\Application
+                nullable: false
