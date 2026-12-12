@@ -2,11 +2,11 @@
 
 use yii\web\View;
 Use d3yii2\d3codes\assetbundles\NormalizeAsset;
-NormalizeAsset::register($this);
 /**
  * @var View $this
  * @var string $content
  */
+NormalizeAsset::register($this);
 
 
 

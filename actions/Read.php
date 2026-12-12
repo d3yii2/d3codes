@@ -9,8 +9,12 @@ use d3yii2\d3codes\models\CodeReader;
 use Yii;
 use yii\base\Action;
 use yii\base\Exception;
+use yii\web\Controller;
 use yii\web\Response;
 
+/**
+ * @extends Action<Controller>
+ */
 class Read extends Action
 {
 

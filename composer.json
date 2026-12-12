@@ -10,9 +10,16 @@
             "email": "uldis@weberp.lv"
         }
     ],
+    "scripts": {
+        "phpstan": "vendor/bin/phpstan"
+    },
     "require": {
         "yiisoft/yii2": "*",
         "d3yii2/d3system": "dev-master"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.4",
+        "mspirkov/yii2-phpstan": "^0.22"
     },
     "autoload": {
         "psr-4": {

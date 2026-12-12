@@ -10,8 +10,12 @@ use Yii;
 use yii\base\Action;
 use yii\base\Exception;
 use yii\base\InvalidConfigException;
+use yii\web\Controller;
 use yii\web\Response;
 
+/**
+ * @extends Action<Controller>
+ */
 class PrintCode extends Action
 {
 

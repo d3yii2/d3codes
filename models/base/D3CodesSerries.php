@@ -11,7 +11,7 @@ namespace d3yii2\d3codes\models\base;
  * @property integer $id
  * @property string $name
  *
- * @property \d3yii2\d3codes\models\D3codesCodeRecord[] $d3codesCodeRecords
+ * @property \d3yii2\d3codes\models\D3CodesCodeRecord[] $d3codesCodeRecords
  * @property string $aliasModel
  */
 abstract class D3CodesSerries extends \yii\db\ActiveRecord
@@ -55,7 +55,7 @@ abstract class D3CodesSerries extends \yii\db\ActiveRecord
      */
     public function getD3codesCodeRecords()
     {
-        return $this->hasMany(\d3yii2\d3codes\models\D3codesCodeRecord::className(), ['series_id' => 'id'])->inverseOf('series');
+        return $this->hasMany(\d3yii2\d3codes\models\D3CodesCodeRecord::className(), ['series_id' => 'id'])->inverseOf('series');
     }
 
 }

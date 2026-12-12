@@ -62,7 +62,7 @@ class Serries
     /**
      * @param false|int $lastSqn
      * @param int $step
-     * @return bool|int
+     * @return int|false
      */
     public function getNextSqn($lastSqn, int $step = 1){
         if($lastSqn === false || $lastSqn === null){
@@ -77,7 +77,7 @@ class Serries
 
     public function createCode(int $sqn): string
     {
-        return $this->prefix . str_pad($sqn, $this->length, '0', STR_PAD_LEFT);
+        return $this->prefix . str_pad((string)$sqn, $this->length, '0', STR_PAD_LEFT);
     }
 
     public function getCodeNumber(string $code): int

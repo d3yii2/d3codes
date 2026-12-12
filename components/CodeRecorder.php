@@ -50,7 +50,7 @@ class CodeRecorder  extends Component {
 
     /**
      * @param int|null $modelRecordId
-     * @return bool|string
+     * @return string|null
      * @throws D3ActiveRecordException
      * @throws \yii\base\Exception
      * @throws Exception
@@ -259,7 +259,7 @@ class CodeRecorder  extends Component {
 
     /**
      * @param string $code
-     * @return bool|string
+     * @return bool
      */
     public function isValidSeries(string $code = ''): bool
     {
@@ -276,7 +276,7 @@ class CodeRecorder  extends Component {
     /**
      * @param Serries $series
      * @param int $step
-     * @return bool|int
+     * @return int|false
      * @throws D3ActiveRecordException
      */
     public function createNextCode(Serries $series, int $step = 1, ?string $modelClass = null)

@@ -12,13 +12,13 @@ namespace d3yii2\d3codes\models\base;
  * @property integer $code_id
  * @property integer $series_id
  * @property integer $model_id
- * @property string $model_record_id
- * @property string $sqn
+ * @property integer|string $model_record_id
+ * @property integer|string $sqn
  * @property string $full_code
  *
- * @property \d3yii2\d3codes\models\D3codesCode $code
+ * @property \d3yii2\d3codes\models\D3CodesCode $code
  * @property \d3yii2\d3codes\models\SysModels $model
- * @property \d3yii2\d3codes\models\D3codesSeries $series
+ * @property \d3yii2\d3codes\models\D3CodesSeries $series
  * @property string $aliasModel
  */
 abstract class D3CodesCodeRecord extends \yii\db\ActiveRecord
@@ -73,7 +73,7 @@ abstract class D3CodesCodeRecord extends \yii\db\ActiveRecord
      */
     public function getCode()
     {
-        return $this->hasOne(\d3yii2\d3codes\models\D3codesCode::className(), ['id' => 'code_id'])->inverseOf('d3codesCodeRecords');
+        return $this->hasOne(\d3yii2\d3codes\models\D3CodesCode::className(), ['id' => 'code_id'])->inverseOf('d3codesCodeRecords');
     }
 
     /**
@@ -89,7 +89,7 @@ abstract class D3CodesCodeRecord extends \yii\db\ActiveRecord
      */
     public function getSeries()
     {
-        return $this->hasOne(\d3yii2\d3codes\models\D3codesSeries::className(), ['id' => 'series_id'])->inverseOf('d3codesCodeRecords');
+        return $this->hasOne(\d3yii2\d3codes\models\D3CodesSeries::className(), ['id' => 'series_id'])->inverseOf('d3codesCodeRecords');
     }
 
 }
