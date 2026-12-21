@@ -25,10 +25,5 @@
         "psr-4": {
             "d3yii2\\d3codes\\": ""
         }
-    },
-    "config": {
-        "allow-plugins": {
-            "yiisoft/yii2-composer": true
-        }
     }
 }
