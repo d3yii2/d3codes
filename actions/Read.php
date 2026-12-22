@@ -92,7 +92,7 @@ class Read extends Action
                 if (!$url) {
                     throw new Exception('Can not create URL for model');
                 }
-                $this->controller->redirect($url);
+                return $this->controller->redirect($url);
             }
         } catch (Exception $e) {
             FlashHelper::processException($e);
